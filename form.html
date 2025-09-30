@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #FFC205;
+            
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .one{
+            background-color: white;
+            width: 40%;
+            height: 90%;
+            padding: 70px;
+            margin-right: 70px;
+            border-radius: 25px;
+        }
+       
+        input {
+            padding: 15px;
+            gap: 15px;
+            width: 80%;
+            border-radius: 5px;
+            border-color: white;
+            padding-top: 20px;
+            
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        button {
+            padding: 15px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            background-color: rgb(68, 10, 10);
+            color: white;
+            font-weight: 30px;
+            border-radius: 10px;
+        }
+        .robot-check{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 15px;
+        }
+        .robot-check input[type="checkbox"]{
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .robot-check label{
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <div class="form-group" style="margin-left: 450px; ">
+        <div class="one">
+        <h2>Enquiry Form</h2>    
+        <!-- Name -->
+        <div class="form-group">
+            
+            <input type="text" id="name" placeholder="Name"> 
+            <div id="name-error" class="error"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+           
+            <input type="email" id="email" placeholder="Email">
+            <div id="email-error" class="error"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+         
+            <input type="tel" id="mobileno" placeholder="Mobile No">
+            <div id="mobileno-error" class="error"></div>
+        </div>
+        <!-- Address -->
+        <div class="form-group">
+            
+            <input type="text" id="city" placeholder="City">
+            <div id="city-error" class="error"></div>
+        </div>
+   
+        
+        <!-- Buttons -->
+
+        <div class="robot-check">
+            <input type="checkbox" id="robot">
+            <label for="robot" >I'm not a robot</label>
+        </div>
+
+        <button onclick="return validateForm()" type="submit">Submit</button>
+       
+        </div>
+        </div>
+    </form>
+    <script>
+        function validateForm(){
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();        
+            const mob = document.getElementById("mobileno").value.trim();
+            const city = document.getElementById("city").value.trim();
+
+            const nameErr = document.getElementById("name-error");
+            const emailErr = document.getElementById("email-error");        
+            const mobErr = document.getElementById("mobileno-error");
+            const cityErr = document.getElementById("city-error");
+
+            nameErr.textContent="";
+            emailErr.textContent="";
+            mobErr.textContent="";
+            cityErr.textContent="";
+
+            let isValid = true;
+            
+            if(name==="" || /\d/.test(name)){
+                nameErr.textContent="Please enter a name properly";
+                isValid= false;
+
+            }
+        
+            if(email==="" || !email=="@" || !email=="."){
+                emailErr.textContent="Please enter valid email address";
+                isValid = false;
+            }
+           
+             if(mob==="" || !/^\d{10}$/.test(mobileno)){
+                mobErr.textContent="Please enter valid mobile number";
+                isValid = false;
+            }
+
+            if(city===""){
+                cityErr.textContent="Please enter your city";
+                isValid = false;
+            }
+
+            if(isValid){
+                alert("Submit Successfully");
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+    </script>
+
+</body>
+</html>
